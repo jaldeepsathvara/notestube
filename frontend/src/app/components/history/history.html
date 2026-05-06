@@ -1,0 +1,96 @@
+<div class="page-container">
+
+  <div class="page-header">
+    <div class="header-accent"></div>
+    <h1 class="hero-title">Video Archive</h1>
+    <p class="hero-sub">
+      {{ videos.length }} video{{ videos.length !== 1 ? 's' : '' }} processed
+    </p>
+  </div>
+
+  <!-- Loading -->
+  <div class="state-container" *ngIf="isLoading">
+    <div class="loader"><span></span><span></span><span></span></div>
+    <p class="state-text">Fetching archive...</p>
+  </div>
+
+  <!-- Error -->
+  <div class="state-container" *ngIf="errorMessage && !isLoading">
+    <div class="error-icon">!</div>
+    <p class="state-text">{{ errorMessage }}</p>
+    <button class="retry-btn" (click)="loadVideos()">Retry</button>
+  </div>
+
+  <!-- Empty -->
+  <div class="state-container" *ngIf="!isLoading && !errorMessage && videos.length === 0">
+    <div class="empty-icon">▶</div>
+    <p class="state-text">No videos processed yet.</p>
+  </div>
+
+  <!-- List -->
+  <div class="video-grid" *ngIf="!isLoading && videos.length > 0">
+
+    <div class="video-card"
+         *ngFor="let record of videos; let i = index"
+         [style.animation-delay]="i * 80 + 'ms'">
+
+      <div class="card-index">
+        {{ (i + 1).toString().padStart(2, '0') }}
+      </div>
+
+      <div class="card-body">
+
+        <!-- CLICKABLE TITLE -->
+        <h2 class="video-title">
+          {{ record?.title || 'Untitled Video' }}
+        </h2>
+
+        <a class="video-url"
+           [href]="record?.url"
+           target="_blank"
+           rel="noopener">
+          {{ record?.url }}
+        </a>
+
+        <!-- PREVIEW (UNCHANGED) -->
+        <div class="notes-preview" *ngIf="record?.notes">
+          <p class="notes-label">Summary</p>
+          <ul class="notes-list">
+            <li *ngFor="let point of record?.notes?.summary?.slice(0, 3)">
+              {{ point }}
+            </li>
+          </ul>
+        </div>
+
+        <!-- EXPANDED SECTION -->
+        <div class="notes-expanded">
+
+          <!-- IMPORTANT CONCEPTS -->
+          <p class="notes-label">Important Concepts</p>
+          <ul class="notes-list">
+            <li *ngFor="let concept of record?.notes?.important_concepts">
+              {{ concept }}
+            </li>
+          </ul>
+
+          <!-- DETAILED NOTES -->
+          <p class="notes-label">Detailed Notes</p>
+          <p class="detailed-notes">
+            {{ record?.notes?.detailed_notes }}
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="card-footer">
+        <span class="created-date">
+          {{ record?.created_at | date: 'MMM d, y · h:mm a' }}
+        </span>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

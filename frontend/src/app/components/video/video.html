@@ -1,0 +1,98 @@
+<div class="page-container">
+  <div class="hero">
+    <div class="hero-eyebrow">YouTube Notes Generator</div>
+    <h1 class="hero-title">Turn any video<br /><span class="accent">into knowledge.</span></h1>
+    <p class="hero-sub">Paste a URL. Get structured notes in seconds.</p>
+  </div>
+
+  <div class="input-card">
+    <div class="input-row">
+      <div class="input-wrap">
+        <span class="input-icon">⟶</span>
+        <input
+          class="url-input"
+          type="text"
+          [(ngModel)]="url"
+          placeholder="https://youtube.com/watch?v=..."
+          [disabled]="isLoading"
+        />
+      </div>
+      <button class="generate-btn" (click)="processVideo()" [disabled]="isLoading || !url">
+        <span class="btn-label">{{ isLoading ? 'Processing' : 'Generate' }}</span>
+        <span class="btn-dots" *ngIf="isLoading"><i></i><i></i><i></i></span>
+        <span class="btn-arrow" *ngIf="!isLoading">→</span>
+      </button>
+    </div>
+    <p class="input-hint">Works with any public YouTube video</p>
+  </div>
+
+  <p class="error-msg" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <!-- Processing State -->
+  <div class="processing-state" *ngIf="isLoading">
+    <div class="processing-bar">
+      <div class="processing-fill"></div>
+    </div>
+    <div class="processing-steps">
+      <span class="processing-step" [class.active]="loadingStep >= 1">Fetching transcript</span>
+      <span class="processing-sep">→</span>
+      <span class="processing-step" [class.active]="loadingStep >= 2">Analyzing content</span>
+      <span class="processing-sep">→</span>
+      <span class="processing-step" [class.active]="loadingStep >= 3">Generating notes</span>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <div class="results" *ngIf="notes.length">
+
+    <!-- Video Title -->
+    <div class="result-title-bar">
+      <span class="result-title-label">Now Viewing</span>
+      <h2 class="result-video-title">{{ videoTitle }}</h2>
+    </div>
+
+    <!-- Summary -->
+    <div class="result-section">
+      <div class="output-header">
+        <div class="output-rule"></div>
+        <span class="output-label">Summary</span>
+        <span class="output-count">{{ notes.length }} points</span>
+      </div>
+      <div class="notes-list">
+        <div
+          class="note-row"
+          *ngFor="let note of notes; let i = index"
+          [style.animation-delay]="i * 50 + 'ms'"
+        >
+          <span class="note-index">{{ (i + 1).toString().padStart(2, '0') }}</span>
+          <p class="note-body">{{ note }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Important Concepts -->
+    <div class="result-section">
+      <div class="output-header">
+        <div class="output-rule"></div>
+        <span class="output-label">Key Concepts</span>
+      </div>
+      <div class="concepts-grid">
+        <span class="concept-tag" *ngFor="let concept of importantConcepts">
+          {{ concept }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Detailed Notes -->
+    <div class="result-section">
+      <div class="output-header">
+        <div class="output-rule"></div>
+        <span class="output-label">Detailed Notes</span>
+      </div>
+      <div class="detailed-notes">
+        <p>{{ detailedNotes }}</p>
+      </div>
+    </div>
+
+  </div>
+</div>

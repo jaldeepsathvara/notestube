@@ -1,0 +1,55 @@
+<div class="page-container">
+
+  <div class="qa-hero">
+    <div class="hero-eyebrow">Video Q&amp;A</div>
+    <h1 class="hero-title">Ask anything<br><span class="accent">about a video.</span></h1>
+  </div>
+
+  <div class="qa-form">
+    <div class="field">
+      <label class="field-label">YouTube URL</label>
+      <div class="input-wrap">
+        <span class="input-icon">⟶</span>
+        <input
+          class="field-input"
+          type="text"
+          [(ngModel)]="url"
+          placeholder="https://youtube.com/watch?v=..."
+          [disabled]="isLoading"
+        />
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Your Question</label>
+      <div class="input-wrap">
+        <span class="input-icon">?</span>
+        <input
+          class="field-input"
+          type="text"
+          [(ngModel)]="question"
+          placeholder="What is the main argument made in this video?"
+          [disabled]="isLoading"
+        />
+      </div>
+    </div>
+
+    <button class="ask-btn" (click)="askQuestion()" [disabled]="isLoading || !url || !question">
+      <span class="btn-label">{{ isLoading ? 'Thinking...' : 'Ask Question' }}</span>
+      <span class="btn-dots" *ngIf="isLoading"><i></i><i></i><i></i></span>
+      <span class="btn-arrow" *ngIf="!isLoading">→</span>
+    </button>
+  </div>
+
+  <p class="error-msg" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <div class="answer-section" *ngIf="answer">
+    <div class="answer-header">
+      <span class="answer-tag">Answer</span>
+    </div>
+    <div class="answer-bubble">
+      <p class="answer-text">{{ answer }}</p>
+    </div>
+  </div>
+
+</div>
